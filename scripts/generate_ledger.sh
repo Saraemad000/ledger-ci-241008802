@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-CARD_NUMBER=4111-2222-3333-4444
 
 set -euo pipefail
 export LC_ALL=C
