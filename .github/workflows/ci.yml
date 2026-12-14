@@ -10,10 +10,24 @@ on:
 
 jobs:
   ledger-ci-gate:
+    name: ledger-ci-gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Register CI gate
-        run: echo "CI gate registered!"
+      - name: Run ledger quality gate
+        run: ./scripts/check_ledger.sh
+
+      - name: Generate and publish payment ledger report
+        run: |
+          set -euo pipefail
+          ./scripts/generate_ledger.sh batches > REPORT.md
+          cat REPORT.md
+          cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload payment ledger report
+        uses: actions/upload-artifact@v7
+        with:
+          name: payment-ledger-report
+          path: REPORT.md
